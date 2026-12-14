@@ -7,9 +7,9 @@
 <meta name="claude:search" content="Dashboard of voluntary employee turnover in a synthetic airline HR case study. Shows quit rates by tenure, role and hub, risk ratios, and a slider that estimates replacement-cost savings from better first-year retention.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f5;--card:#fff;--ink:#132a43;--mute:#546578;--bar:#8da2b8;--hot:#b8336a;--line:#d3dce4;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c2b;--card:#172739;--ink:#e8eef4;--mute:#9fb0c2;--bar:#5d7691;--hot:#f07aa8;--line:#2b3f55;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1c2b;--card:#172739;--ink:#e8eef4;--mute:#9fb0c2;--bar:#5d7691;--hot:#f07aa8;--line:#2b3f55;color-scheme:dark}
+:root{--bg:#f2f4f7;--card:#fff;--ink:#003366;--mute:#4a5868;--bar:#003366;--hot:#c8102e;--line:#d3d9e2;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#061527;--card:#0c2140;--ink:#eef2f7;--mute:#a9b8cc;--bar:#6f93c0;--hot:#ff5a70;--line:#24406a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#061527;--card:#0c2140;--ink:#eef2f7;--mute:#a9b8cc;--bar:#6f93c0;--hot:#ff5a70;--line:#24406a;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
 main{max-width:960px;margin:auto;padding:24px 16px}h1{font-size:2rem;line-height:1.15;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 12px}p{margin:0 0 8px;color:var(--mute)}
 section{background:var(--card);border-radius:6px;padding:20px;margin-top:16px}
@@ -19,12 +19,13 @@ section{background:var(--card);border-radius:6px;padding:20px;margin-top:16px}
 .out{display:flex;flex-wrap:wrap;gap:32px;margin-top:12px}.out b{display:block;font-size:2.4rem;line-height:1.1;color:var(--hot)}
 input[type=range]{width:100%;accent-color:var(--hot)}button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .ci{position:absolute;top:7px;height:2px;background:var(--ink)}.dot{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--hot)}.one{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--mute)}
+header{background:#003366;color:#fff;border-bottom:5px solid #c8102e;padding:24px 20px;border-radius:6px 6px 0 0}header p{color:#dbe4f0;margin:6px 0 0}section{border-top:3px solid var(--ink)}
 </style>
 </head>
 <body>
 <main>
-<h1>Who leaves, and what would keeping them be worth?</h1>
-<p>Synthetic airline workforce, 2023 to 2025. Not Delta data. 2,500 employees, 1,575 voluntary exits, about 33% annualized turnover and $30.0M in assumed replacement cost.</p>
+<header><h1>Who leaves, and what would keeping them be worth?</h1>
+<p>Synthetic airline workforce, 2023 to 2025. Not Delta data, and not affiliated with or endorsed by Delta Air Lines. 2,500 employees, 1,575 voluntary exits, about 33% annualized turnover and $30.0M in assumed replacement cost.</p></header>
 <section>
 <h2>Savings from better early retention</h2>
 <p>Choose the early period, then how much of its gap with longer-tenured staff gets closed.</p>
