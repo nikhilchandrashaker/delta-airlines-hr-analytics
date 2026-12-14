@@ -1,0 +1,26 @@
+field,type,definition
+employee_id,string,Synthetic unique employee key; joins employee profile and monthly panel.
+month,date,First day of the observation month.
+role_type,category,"Flight Attendant, Ramp Agent, or Gate Agent."
+assigned_hub,category,"Synthetic assigned base: ATL, DTW, MSP, SLC, LAX, or JFK."
+is_commuter,binary,1 indicates employee commutes from outside assigned hub metro area; synthetic proxy.
+seniority_months,integer,Completed months of service at the start of the observation month.
+base_hourly_rate_usd,decimal,Synthetic base hourly pay rate; not Delta's actual pay scale.
+schedule_type,category,Lineholder or Reserve.
+scheduled_credit_hours,decimal,Monthly scheduled work/credit hours; role-specific synthetic scale.
+irrops_delay_hours,decimal,Synthetic monthly delay/disruption exposure.
+red_eye_or_overnight_count,integer,Monthly count of red-eye flights or overnight duty periods.
+last_minute_reroutes,integer,Monthly count of schedule changes within 24 hours.
+sick_calls_last_90d,integer,Rolling 90-day unscheduled absence count.
+overtime_and_per_diem_pay_usd,decimal,Combined synthetic overtime and per-diem earnings.
+overtime_pay_usd,decimal,Synthetic overtime earnings.
+per_diem_pay_usd,decimal,Synthetic per-diem earnings.
+transfer_request_pending,binary,1 indicates a hub transfer request is pending.
+supervisor_span_of_control,integer,Approximate number of employees reporting to the supervisor.
+pulse_survey_score,decimal / null,Quarterly 1-5 score; null indicates no response or no survey in that month.
+estimated_replacement_cost_usd,integer,Illustrative replacement-cost assumption by role; not a Delta-reported figure.
+exit_type_this_month,category,"None, Voluntary, Involuntary, or Retirement; terminal event in observation month."
+voluntary_turnover,binary,1 if voluntary exit occurs in this month; contemporaneous outcome for descriptive analysis.
+voluntary_turnover_next_30d,binary / null,Prediction target: voluntary exit in the next observed month; null for right-censored final row.
+next_month_observed,binary,1 if another employee-month is observed after this row.
+dataset_split,category,Employee-level train/validation/test split; same employee never crosses splits.

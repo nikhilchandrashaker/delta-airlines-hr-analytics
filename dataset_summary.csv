@@ -1,0 +1,11 @@
+metric,value
+Employees,2500
+Employee-month rows,49130
+Observation start,2023-01-01
+Observation end,2025-12-01
+Voluntary exits,1764
+Involuntary exits,22
+Retirements,6
+Observed next-month labels,46630
+Next-month voluntary positive labels,1638
+Pulse survey response rate,0.252
