@@ -1,0 +1,6 @@
+check,count,status,notes
+Pre-hire rows,0,PASS,Panel now starts in each employee's hire month or later.
+Negative seniority values,0,PASS,Seniority is nonnegative.
+Profile employees absent from panel,0,PASS,"All 2,500 profiles have at least one eligible month."
+Duplicate employee-month keys,0,PASS,One row per employee per month.
+Employees crossing data splits,0,PASS,Split assigned at employee level.
