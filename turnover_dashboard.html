@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First-year turnover dashboard</title>
+<meta name="claude:search" content="Dashboard of voluntary employee turnover in a synthetic airline HR case study. Shows quit rates by tenure, role and hub, risk ratios, and a slider that estimates replacement-cost savings from better first-year retention.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#132a43;--mute:#546578;--bar:#8da2b8;--hot:#b8336a;--line:#d3dce4;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c2b;--card:#172739;--ink:#e8eef4;--mute:#9fb0c2;--bar:#5d7691;--hot:#f07aa8;--line:#2b3f55;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c2b;--card:#172739;--ink:#e8eef4;--mute:#9fb0c2;--bar:#5d7691;--hot:#f07aa8;--line:#2b3f55;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:24px 16px}h1{font-size:2rem;line-height:1.15;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 12px}p{margin:0 0 8px;color:var(--mute)}
+section{background:var(--card);border-radius:6px;padding:20px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.grid section{margin:0}.grid{margin-top:16px}
+.row{display:grid;grid-template-columns:128px 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.track{position:relative;height:16px}.fill{position:absolute;inset:0 auto 0 0;background:var(--bar)}.hot .fill{background:var(--hot)}
+.out{display:flex;flex-wrap:wrap;gap:32px;margin-top:12px}.out b{display:block;font-size:2.4rem;line-height:1.1;color:var(--hot)}
+input[type=range]{width:100%;accent-color:var(--hot)}button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.ci{position:absolute;top:7px;height:2px;background:var(--ink)}.dot{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--hot)}.one{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Who leaves, and what would keeping them be worth?</h1>
+<p>Synthetic airline workforce, 2023 to 2025. Not Delta data. 2,500 employees, 1,575 voluntary exits, about 33% annualized turnover and $30.0M in assumed replacement cost.</p>
+<section>
+<h2>Savings from better early retention</h2>
+<p>Choose the early period, then how much of its gap with longer-tenured staff gets closed.</p>
+<button id="b6" aria-pressed="false">First 6 months</button> <button id="b12" aria-pressed="true">First 12 months</button>
+<p><label for="s">Gap closed: <strong id="pc"></strong></label><input id="s" type="range" min="0" max="100" step="5" value="25"></p>
+<div class="out" aria-live="polite"><div><b id="ex"></b>exits avoided over 3 years</div><div><b id="sv"></b>replacement cost saved over 3 years</div></div>
+<p>A what-if estimate, before program costs, not a measured program effect. It counts exits in the month they happen, so 6-month figures run slightly above the paper’s scenario table, which leaves out hire-month exits.</p>
+</section>
+<div class="grid">
+<section><h2>Monthly quit rate by months of service</h2><div id="ten"></div></section>
+<section><h2>Monthly quit rate by role</h2><div id="role"></div></section>
+<section><h2>Monthly quit rate by hub</h2><div id="hub"></div><p>No hub differs reliably from the rest.</p></section>
+</div>
+<section><h2>How much more often each group quits</h2><p>Dot is the ratio, line is the 95% interval, dashed line means no difference.</p><div id="rr"></div></section>
+<p style="margin-top:16px">Prediction models scored about 0.60 AUC (0.5 is chance), so use these patterns for groups, not for decisions about individuals.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function bars(id,data,hot){$(id).innerHTML=data.map(([n,v],i)=>`<div class="row ${hot.includes(i)?'hot':''}"><span>${n}</span><span class="track"><span class="fill" style="width:${v/6*100}%"></span></span><span>${v.toFixed(1)}%</span></div>`).join('')}
+bars('ten',[['0–5',5.7],['6–11',5.1],['12–23',3.9],['24–59',3.0],['60 or more',2.8]],[0,1]);
+bars('role',[['Flight attendant',3.9],['Ramp agent',3.1],['Gate agent',2.3]],[0]);
+bars('hub',[['JFK',3.6],['ATL',3.4],['LAX',3.3],['DTW',3.1],['MSP',3.1],['SLC',3.1]],[]);
+const x=v=>(v-.8)/1.4*100;
+$('rr').innerHTML=[['First 6 months',1.81,1.55,2.10],['Flight attendants',1.41,1.27,1.56],['Reserve commuters',1.40,1.14,1.69],['Transfer pending',1.34,1.10,1.59],['Commuters',1.18,1.05,1.34],['Reserve schedule',1.11,.99,1.24]].map(([n,r,l,h])=>`<div class="row"><span>${n}</span><span class="track"><span class="one" style="left:${x(1)}%"></span><span class="ci" style="left:${x(l)}%;width:${x(h)-x(l)}%"></span><span class="dot" style="left:${x(r)}%" title="${l} to ${h}"></span></span><span>${r.toFixed(2)}×</span></div>`).join('');
+let base={ex:168,cost:3.23};
+function calc(){const f=$('s').value/100;$('pc').textContent=$('s').value+'%';$('ex').textContent=Math.round(base.ex*f);$('sv').textContent='$'+(base.cost*f).toFixed(2)+'M'}
+function pick(m){base=m===6?{ex:98,cost:1.90}:{ex:168,cost:3.23};$('b6').setAttribute('aria-pressed',m===6);$('b12').setAttribute('aria-pressed',m===12);calc()}
+$('s').oninput=calc;$('b6').onclick=()=>pick(6);$('b12').onclick=()=>pick(12);calc();
+</script>
+</body>
+</html>
